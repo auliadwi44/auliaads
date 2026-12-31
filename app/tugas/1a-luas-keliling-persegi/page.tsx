@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+// Tugas 1a
 export default function Page() {
   const [s, setS] = useState(5);
 
