@@ -1,0 +1,36 @@
+export type Mahasiswa = {
+  nama: string;
+  alamat: {
+    kota: string;
+    kodePos: string;
+  };
+  nilai: number[];
+};
+
+export function hitungRataRataNilai(mhs: Mahasiswa): number {
+  // Object destructuring ambil nilai
+  const { nilai } = mhs;
+
+  let total = 0;
+  for (const n of nilai) {
+    total += n;
+  }
+
+  return total / nilai.length;
+}
+
+export function saringMahasiswaLuarKota(
+  daftarMhs: Mahasiswa[],
+  kotaKampus: string
+): Mahasiswa[] {
+  const hasil: Mahasiswa[] = [];
+
+  for (const mhs of daftarMhs) {
+    // Dot notation akses nested object
+    if (mhs.alamat.kota !== kotaKampus) {
+      hasil.push(mhs);
+    }
+  }
+
+  return hasil;
+}
